@@ -289,3 +289,51 @@ const motion = controller.update(deltaSeconds);
 ## Editor de animações no visualizador
 
 A aba 3D Preview agora oferece seleção de pose e arma, duração da animação, velocidade de reprodução, duração da transição, opção de interrupção e play/pause. As alterações são aplicadas pelo controlador de animação e visualizadas na cena R3F.
+
+
+## Procedural facial animation
+
+The `./facial` entry point exports a renderer-agnostic `ProceduralFacialAnimationSystem`:
+
+- `FacialRig`: coordinates the facial subsystems and forwards their output to a host rig through `FacialRigTarget`.
+- `VisemeController`: blends mouth shapes for the common viseme set (silence, bilabial, labiodental, dental, alveolar, velar, affricate, and vowel shapes).
+- `LipSyncEngine`: consumes timestamped viseme cues, manual visemes, or normalized audio RMS levels. RMS fallback drives jaw opening only; it does not identify phonemes.
+- `ExpressionController`: controls neutral, happy, sad, angry, surprised, fearful, disgusted, confident, and concerned expressions.
+- `EyeAnimationController`: procedural blinking, gaze targets, and squint.
+- `SpeechTimeline`: timestamped viseme cues with seeking and duration tracking.
+
+Example:
+
+```ts
+import { FacialRig } from "@elilopes/procedural-character-3dhd/facial";
+
+const facial = new FacialRig({
+  setVisemes: (weights) => faceMeshAdapter.applyVisemes(weights),
+  setExpression: (name, intensity) => faceMeshAdapter.applyExpression(name, intensity),
+  setEyePose: (pose) => faceMeshAdapter.applyEyePose(pose),
+});
+
+facial.lipSync.loadPhonemeTimeline([
+  { time: 0.00, duration: 0.10, viseme: "PP" },
+  { time: 0.10, duration: 0.16, viseme: "aa" },
+]);
+facial.expressions.set("happy", 0.7);
+
+// Call from the host animation loop using audio playback time:
+facial.update(deltaSeconds, audioPlaybackTimeSeconds);
+```
+
+The facial system is independent from the body rig, so the same controller can drive a full-body game character or a half-body presentation avatar. The host must provide a facial mesh adapter and phoneme/viseme timestamps for accurate phoneme-level synchronization. Audio RMS is a lightweight fallback, not a substitute for phoneme alignment.
+
+## Animação facial procedural (Português)
+
+A entrada `./facial` exporta o `ProceduralFacialAnimationSystem`, independente do renderizador:
+
+- `FacialRig`: coordena os subsistemas e envia os resultados ao rig facial por meio de `FacialRigTarget`.
+- `VisemeController`: mistura formatos de boca para os visemas comuns, incluindo silêncio, consoantes e vogais.
+- `LipSyncEngine`: recebe eventos de visemas com marcação de tempo, visemas manuais ou nível RMS normalizado do áudio. O modo RMS movimenta a abertura da mandíbula, mas não reconhece fonemas.
+- `ExpressionController`: controla expressões neutra, feliz, triste, irritada, surpresa, medo, repulsa, confiança e preocupação.
+- `EyeAnimationController`: piscadas procedurais, direção do olhar e contração dos olhos.
+- `SpeechTimeline`: linha do tempo de visemas com busca de posição e cálculo de duração.
+
+O sistema facial é independente do rig corporal e pode controlar tanto um personagem de corpo inteiro para jogos quanto um avatar de meio corpo para apresentações. O aplicativo hospedeiro precisa fornecer um adaptador para a malha facial e eventos de fonemas/visemas com timestamps para obter sincronização fonética precisa. O nível RMS do áudio é apenas uma alternativa simplificada.
