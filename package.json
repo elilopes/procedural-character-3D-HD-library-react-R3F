@@ -15,7 +15,8 @@
     "./animation": "./src/animation/rickMotionPresets.ts",
     "./animation-controller": "./src/animation/RickAnimationController.ts",
     "./weapons": "./src/weapons/rickWeaponMounts.ts",
-    "./facial": "./src/facial/ProceduralFacialAnimationSystem.ts"
+    "./facial": "./src/facial/ProceduralFacialAnimationSystem.ts",
+    "./avatar-builder": "./src/viewer/ProceduralAvatarBuilder.tsx"
   },
   "peerDependencies": {
     "react": ">=18",
