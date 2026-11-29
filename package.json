@@ -14,7 +14,8 @@
     "./materials": "./src/materials/proceduralSurfaceMaps.ts",
     "./animation": "./src/animation/rickMotionPresets.ts",
     "./animation-controller": "./src/animation/RickAnimationController.ts",
-    "./weapons": "./src/weapons/rickWeaponMounts.ts"
+    "./weapons": "./src/weapons/rickWeaponMounts.ts",
+    "./facial": "./src/facial/ProceduralFacialAnimationSystem.ts"
   },
   "peerDependencies": {
     "react": ">=18",
