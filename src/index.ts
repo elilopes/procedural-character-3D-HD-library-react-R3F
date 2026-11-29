@@ -15,3 +15,6 @@ export { RickAnimationController } from "./animation/RickAnimationController";
 export type { RickAnimationOptions, RickAnimationSnapshot } from "./animation/RickAnimationController";
 export { RICK_WEAPON_MOUNTS, RICK_WEAPON_IDS } from "./weapons/rickWeaponMounts";
 export type { RickWeaponMountTransform } from "./weapons/rickWeaponMounts";
+
+export { FacialRig, VisemeController, LipSyncEngine, ExpressionController, EyeAnimationController, SpeechTimeline } from "./facial/ProceduralFacialAnimationSystem";
+export type { VisemeId, VisemeWeights, FacialExpression, EyePose, FacialRigTarget, SpeechCue, SpeechTimelineSnapshot } from "./facial/ProceduralFacialAnimationSystem";
