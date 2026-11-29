@@ -18,3 +18,6 @@ export type { RickWeaponMountTransform } from "./weapons/rickWeaponMounts";
 
 export { FacialRig, VisemeController, LipSyncEngine, ExpressionController, EyeAnimationController, SpeechTimeline } from "./facial/ProceduralFacialAnimationSystem";
 export type { VisemeId, VisemeWeights, FacialExpression, EyePose, FacialRigTarget, SpeechCue, SpeechTimelineSnapshot } from "./facial/ProceduralFacialAnimationSystem";
+
+export { ProceduralAvatarBuilder, DEFAULT_PROCEDURAL_AVATAR_CONFIG } from "./viewer/ProceduralAvatarBuilder";
+export type { ProceduralAvatarConfig, ProceduralAvatarBuilderProps } from "./viewer/ProceduralAvatarBuilder";
