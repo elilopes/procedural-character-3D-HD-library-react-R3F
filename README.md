@@ -337,3 +337,29 @@ A entrada `./facial` exporta o `ProceduralFacialAnimationSystem`, independente d
 - `SpeechTimeline`: linha do tempo de visemas com busca de posição e cálculo de duração.
 
 O sistema facial é independente do rig corporal e pode controlar tanto um personagem de corpo inteiro para jogos quanto um avatar de meio corpo para apresentações. O aplicativo hospedeiro precisa fornecer um adaptador para a malha facial e eventos de fonemas/visemas com timestamps para obter sincronização fonética precisa. O nível RMS do áudio é apenas uma alternativa simplificada.
+
+
+## Procedural Avatar Builder (upper torso only)
+
+`ProceduralAvatarBuilder` creates a presentation avatar framed from the upper chest upward. It deliberately does **not** generate a pelvis, legs, or a full-body rig. The preview includes a procedural parametric head, neck, shoulders and upper torso, with editable skin, hair, eye, clothing and background colors; head-shape sliders; expression, viseme and gaze controls; and JSON configuration export.
+
+Import it from the package root or `@elilopes/procedural-character-3dhd/avatar-builder`:
+
+```tsx
+import { ProceduralAvatarBuilder } from "@elilopes/procedural-character-3dhd/avatar-builder";
+
+export function PresenterSetup() {
+  return <ProceduralAvatarBuilder height={640} onChange={(config) => {
+    // Persist the avatar configuration in your application.
+    console.log(config);
+  }} />;
+}
+```
+
+The builder is a visual configuration tool and exports avatar configuration JSON. The facial controls are wired to the procedural preview; audio playback and phoneme alignment are still supplied by the host application through the facial animation API. This builder is intentionally a half-body presenter, not a game full-body character creator.
+
+## Criador de avatar procedural (somente tórax para cima)
+
+`ProceduralAvatarBuilder` cria um avatar de apresentação enquadrado do tórax superior para cima. Ele **não** gera pelve, pernas ou rig de corpo inteiro. A prévia contém cabeça paramétrica procedural, pescoço, ombros e tórax superior, com edição de cores de pele, cabelo, olhos, roupa e fundo; controles de morfologia da cabeça; expressões, visemas e direção do olhar; além de exportação da configuração em JSON.
+
+Importe pelo pacote principal ou por `@elilopes/procedural-character-3dhd/avatar-builder`. O componente é um criador visual de avatar de meio corpo. A reprodução de áudio e o alinhamento fonético continuam sendo fornecidos pelo aplicativo hospedeiro por meio da API de animação facial.
